@@ -1,0 +1,276 @@
+{% extends 'layout/base.html' %}
+{% block 'content' %}
+
+<div class="container mt-5">
+
+    <div class="jumbotron bg-light p-4 rounded shadow-sm">
+
+        <h2>Edit Doctor</h2>
+        <p class="text-muted">Update the doctor's information.</p>
+        <hr>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row">
+
+                <!-- Doctor Photo -->
+                <!--<div class="col-md-3 text-center mb-4">
+
+                    <label for="doctor_photo"
+                           class="rounded-circle border border-3 border-secondary d-flex flex-column justify-content-center align-items-center mx-auto overflow-hidden"
+                           style="width:180px; height:180px; cursor:pointer; background-color:#f8f9fa;">
+
+                        {% if doctor.doctor_photo %}
+                            <img src="{{ doctor.doctor_photo.url }}"
+                                 id="photo_preview"
+                                 style="width:100%; height:100%; object-fit:cover;">
+                        {% else %}
+                            <span id="photo_placeholder">
+                                <span style="font-size:40px;">+</span>
+                                <br>
+                                Add Photo
+                            </span>
+
+                            <img id="photo_preview"
+                                 style="width:100%; height:100%; object-fit:cover; display:none;">
+                        {% endif %}
+
+                    </label>
+
+                    <input type="file"
+                           name="doctor_photo"
+                           id="doctor_photo"
+                           accept="image/*"
+                           class="d-none">
+
+                    <p class="text-muted mt-2">Change Doctor Photo</p>
+
+                </div>-->
+
+
+                <!-- Doctor Details -->
+                <div class="col-md-9">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Doctor Name</label>
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   value="{{ doctor.name }}"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Specialization</label>
+
+                            <select name="specialization"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">Select Specialization</option>
+
+                                <option value="Cardiologist"
+                                    {% if doctor.specialization == "Cardiologist" %}selected{% endif %}>
+                                    Cardiologist
+                                </option>
+
+                                <option value="Dermatologist"
+                                    {% if doctor.specialization == "Dermatologist" %}selected{% endif %}>
+                                    Dermatologist
+                                </option>
+
+                                <option value="Neurologist"
+                                    {% if doctor.specialization == "Neurologist" %}selected{% endif %}>
+                                    Neurologist
+                                </option>
+
+                                <option value="Pediatrician"
+                                    {% if doctor.specialization == "Pediatrician" %}selected{% endif %}>
+                                    Pediatrician
+                                </option>
+
+                                <option value="Orthopedic Surgeon"
+                                    {% if doctor.specialization == "Orthopedic Surgeon" %}selected{% endif %}>
+                                    Orthopedic Surgeon
+                                </option>
+
+                                <option value="Gynecologist"
+                                    {% if doctor.specialization == "Gynecologist" %}selected{% endif %}>
+                                    Gynecologist
+                                </option>
+
+                                <option value="General Physician"
+                                    {% if doctor.specialization == "General Physician" %}selected{% endif %}>
+                                    General Physician
+                                </option>
+
+                                <option value="Dentist"
+                                    {% if doctor.specialization == "Dentist" %}selected{% endif %}>
+                                    Dentist
+                                </option>
+
+                            </select>
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Age</label>
+                            <input type="number"
+                                   name="age"
+                                   class="form-control"
+                                   value="{{ doctor.age }}"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Gender</label>
+
+                            <select name="gender" class="form-select" required>
+
+                                <option value="Male"
+                                    {% if doctor.gender == "Male" %}selected{% endif %}>
+                                    Male
+                                </option>
+
+                                <option value="Female"
+                                    {% if doctor.gender == "Female" %}selected{% endif %}>
+                                    Female
+                                </option>
+
+                                <option value="Other"
+                                    {% if doctor.gender == "Other" %}selected{% endif %}>
+                                    Other
+                                </option>
+
+                            </select>
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Experience (Years)</label>
+                            <input type="number"
+                                   name="experience"
+                                   class="form-control"
+                                   value="{{ doctor.experience }}"
+                                   min="0"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Qualification</label>
+                            <input type="text"
+                                   name="qualification"
+                                   class="form-control"
+                                   value="{{ doctor.qualification }}"
+                                   required>
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Consultation Fee</label>
+                            <input type="number"
+                                   name="consultation_fee"
+                                   class="form-control"
+                                   value="{{ doctor.consultation_fee }}"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel"
+                                   name="phone"
+                                   class="form-control"
+                                   value="{{ doctor.phone }}"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   value="{{ doctor.email }}"
+                                   required>
+                        </div>
+
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea name="address"
+                                      class="form-control"
+                                      rows="3">{{ doctor.address }}</textarea>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">About Doctor</label>
+                            <textarea name="about"
+                                      class="form-control"
+                                      rows="3">{{ doctor.about }}</textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end gap-2">
+
+                <a href="{% url 'home' %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-success px-4">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Photo Preview Script -->
+<!--<script>
+
+    document.getElementById('doctor_photo').addEventListener('change', function(event) {
+
+        const file = event.target.files[0];
+
+        if (file) {
+
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+
+                const preview = document.getElementById('photo_preview');
+
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+
+                const placeholder = document.getElementById('photo_placeholder');
+
+                if (placeholder) {
+                    placeholder.style.display = 'none';
+                }
+
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+    });
+
+</script>-->
+
+{% endblock %}

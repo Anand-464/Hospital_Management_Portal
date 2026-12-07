@@ -1,0 +1,296 @@
+
+/* ==============================
+   HOSPITAL MANAGEMENT PORTAL
+================================ */
+
+:root {
+    --primary: #087F8C;
+    --primary-hover: #066773;
+    --sidebar-bg: #102F46;
+    --sidebar-text: #C3D6E0;
+    --body-bg: #d9dcde;
+    --card-bg: #FFFFFF;
+    --text-color: #263B4A;
+    --muted-text: #8395A3;
+    --border-color: #E5EBF0;
+}
+
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--body-bg);
+    color: var(--text-color);
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: background 0.35s ease;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+}
+
+.brand-text h5 {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.brand-text span {
+    color: #A8C3D1;
+    font-size: 11px;
+}
+
+.sidebar-heading {
+    color: #7896A8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 15px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 9px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--primary);
+    color: white;
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.logout-link:hover {
+    background: #B93838;
+}
+
+/* Main Section */
+
+.main-section {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+
+.top-navbar {
+    min-height: 78px;
+    padding: 15px 30px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.35s ease;
+}
+
+.top-navbar h6 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.navbar-subtitle {
+    font-size: 11px;
+    color: var(--muted-text);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--body-bg);
+    color: var(--text-color);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #DDF3F2;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.admin-profile strong {
+    display: block;
+    font-size: 12px;
+}
+
+.admin-profile small {
+    color: var(--muted-text);
+    font-size: 10px;
+}
+
+/* Content */
+
+.content-area {
+    flex: 1;
+    padding: 30px;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Shared elements for future pages */
+
+.card {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+.table {
+    color: var(--text-color);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.footer {
+    padding: 18px 30px;
+    border-top: 1px solid var(--border-color);
+    color: var(--muted-text);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 5px 0 35px;
+    }
+
+    .brand-text,
+    .sidebar-heading,
+    .nav-link:not(.logout-link) {
+        font-size: 0;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+        font-size: 0;
+    }
+
+    .nav-icon {
+        font-size: 20px;
+    }
+
+    .brand-text {
+        display: none;
+    }
+
+    .top-navbar {
+        padding: 12px 15px;
+    }
+
+    .admin-profile {
+        display: none;
+    }
+
+    .content-area {
+        padding: 18px 12px;
+    }
+}

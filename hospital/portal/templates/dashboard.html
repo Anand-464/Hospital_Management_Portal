@@ -1,0 +1,343 @@
+{% extends 'layout/base.html' %}
+{% block 'content' %}
+
+<div class="container-fluid mt-4">
+
+    <!-- PAGE HEADING -->
+    <div class="mb-4">
+        <h2 class="fw-bold">Dashboard</h2>
+        <p class="text-muted">Current hospital operations and monthly performance</p>
+    </div>
+
+    <!-- SECTION 1: DAILY OPERATIONS -->
+    <div class="jumbotron bg-light p-4 rounded shadow-sm mb-4">
+
+        <h5 class="fw-bold mb-1">Daily Hospital Operations</h5>
+        <p class="text-muted mb-4">Overview of today's hospital activities</p>
+
+        <div class="row g-4">
+
+            <!-- Doctors Present -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-2">Registered Doctors</h6>
+                                <h2 class="fw-bold text-primary mb-1">
+                                    {{ total_doctors }}
+                                </h2>
+                                <small class="text-muted">Total doctors in the database</small>
+                            </div>
+                            <div class="fs-1 text-primary">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients in Hospital -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-2">Patients in Hospital</h6>
+                                <h2 class="fw-bold text-success mb-1">—</h2>
+                                <small class="text-muted">Patient records not configured</small>
+                            </div>
+                            <div class="fs-1 text-success">
+                                <i class="fa-solid fa-hospital-user"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Done Today -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-2">Appointments Done</h6>
+                                <h2 class="fw-bold text-warning mb-1">
+                                    {{ appointments_done_today }}
+                                </h2>
+                                <small class="text-muted">Completed today</small>
+                            </div>
+                            <div class="fs-1 text-warning">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Absent Doctors -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-2">Absent Doctors</h6>
+                                <h2 class="fw-bold text-danger mb-1">—</h2>
+                                <small class="text-muted">Attendance not tracked</small>
+                            </div>
+                            <div class="fs-1 text-danger">
+                                <i class="fa-solid fa-user-slash"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- SECTION 2: MONTHLY PERFORMANCE CHART -->
+    <div class="jumbotron bg-light p-4 rounded shadow-sm mb-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div>
+                <h5 class="fw-bold mb-1">Monthly Performance</h5>
+                <p class="text-muted mb-0">
+                    Compare hospital appointments with the previous month
+                </p>
+            </div>
+
+            <span class="badge bg-light text-dark border mt-2">
+                <i class="fa-solid fa-chart-column me-1"></i>
+                Monthly Comparison
+            </span>
+        </div>
+
+        <!-- Chart -->
+        <div style="position: relative; height: 380px; width: 100%;">
+            <canvas id="monthlyPerformanceChart"></canvas>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- ===================================== -->
+        <!-- SECTION 3: ADDITIONAL HOSPITAL INSIGHTS -->
+        <!-- ===================================== -->
+
+        <hr class="my-4">
+
+        <div class="mb-3">
+            <h5 class="fw-bold mb-1">Hospital Insights</h5>
+            <p class="text-muted mb-0">
+                Monthly financial and operational performance
+            </p>
+        </div>
+
+        <div class="row g-3">
+
+            <!-- ESTIMATED REVENUE -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <small class="text-muted">Estimated Revenue</small>
+                                <h4 class="fw-bold text-success mt-2">
+                                    ₹{{ estimated_revenue|floatformat:2 }}
+                                </h4>
+                                <small class="text-muted">This month</small>
+                            </div>
+                            <i class="fa-solid fa-indian-rupee-sign fs-2 text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APPOINTMENT GROWTH -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <small class="text-muted">Appointment Growth</small>
+                                <h4 class="fw-bold text-primary mt-2">
+                                    {{ appointment_growth }}%
+                                </h4>
+                                <small class="text-muted">Compared to last month</small>
+                            </div>
+                            <i class="fa-solid fa-chart-line fs-2 text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PATIENT GROWTH -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <small class="text-muted">Patient Growth</small>
+                                <h4 class="fw-bold text-info mt-2">
+                                    {{ patient_growth }}%
+                                </h4>
+                                <small class="text-muted">Based on appointment records</small>
+                            </div>
+                            <i class="fa-solid fa-hospital-user fs-2 text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOCTOR GROWTH -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <small class="text-muted">Doctor Growth</small>
+                                <h4 class="fw-bold text-warning mt-2">
+                                    {{ doctor_growth }}%
+                                </h4>
+                                <small class="text-muted">New registrations vs last month</small>
+                            </div>
+                            <i class="fa-solid fa-user-doctor fs-2 text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- DATA FROM DJANGO -->
+{{ chart_labels|json_script:"chart-labels" }}
+{{ previous_month_data|json_script:"previous-month-data" }}
+{{ current_month_data|json_script:"current-month-data" }}
+
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const labels = JSON.parse(
+        document.getElementById("chart-labels").textContent
+    );
+
+    const previousData = JSON.parse(
+        document.getElementById("previous-month-data").textContent
+    );
+
+    const currentData = JSON.parse(
+        document.getElementById("current-month-data").textContent
+    );
+
+    const chartCanvas = document.getElementById("monthlyPerformanceChart");
+
+    new Chart(chartCanvas, {
+        type: "bar",
+
+        data: {
+            labels: labels,
+
+            datasets: [
+                {
+                    label: "{{ previous_month_name }}",
+                    data: previousData,
+                    backgroundColor: "rgba(59, 130, 246, 0.8)",
+                    borderColor: "#3B82F6",
+                    borderWidth: 1,
+                    borderRadius: 7,
+                    barPercentage: 0.7,
+                    categoryPercentage: 0.65
+                },
+
+                {
+                    label: "{{ current_month_name }}",
+                    data: currentData,
+                    backgroundColor: "rgba(20, 184, 166, 0.85)",
+                    borderColor: "#14B8A6",
+                    borderWidth: 1,
+                    borderRadius: 7,
+                    barPercentage: 0.7,
+                    categoryPercentage: 0.65
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            animation: {
+                duration: 1600,
+                easing: "easeOutQuart"
+            },
+
+            interaction: {
+                intersect: false,
+                mode: "index"
+            },
+
+            plugins: {
+                legend: {
+                    position: "top",
+                    align: "end",
+                    labels: {
+                        usePointStyle: true,
+                        padding: 20,
+                        font: {
+                            family: "Inter",
+                            size: 12
+                        }
+                    }
+                },
+
+                tooltip: {
+                    backgroundColor: "#183B63",
+                    padding: 12,
+                    cornerRadius: 8,
+                    titleFont: {
+                        size: 13
+                    },
+                    bodyFont: {
+                        size: 12
+                    }
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0,
+                        stepSize: 1
+                    },
+                    grid: {
+                        color: "rgba(0, 0, 0, 0.06)"
+                    },
+                    title: {
+                        display: true,
+                        text: "Number of appointments"
+                    }
+                },
+
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

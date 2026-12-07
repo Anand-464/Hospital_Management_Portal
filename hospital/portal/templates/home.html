@@ -1,0 +1,115 @@
+{% extends 'layout/base.html' %}
+{% block 'content' %}
+
+<div class="container mt-4">
+
+    <div class="jumbotron bg-light p-4 rounded">
+        <h2>Welcome to the Hospital Management Portal</h2>
+        <p>Manage patient appointments easily and efficiently.</p>
+        <hr>
+        <h5>Today's Date: {{ today }}</h5>
+    </div>
+
+
+
+
+    <!-- DOCTORS PROFILE SECTION -->
+
+    <div class="jumbotron bg-light p-4 rounded mt-5">
+
+        <h2>Our Doctors</h2>
+        <p>Meet our experienced and professional doctors.</p>
+        <hr>
+
+        <div class="container">
+            <div class="row">
+
+                
+        {% for doctor in doctors %}
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100">
+
+                {% if doctor.doctor_photo %}
+                    <img src="{{ doctor.doctor_photo.url }}"
+                        class="card-img-top"
+                        style="height:220px; object-fit:cover;"
+                        alt="{{ doctor.name }}">
+                {% else %}
+                    <div class="bg-secondary text-white d-flex
+                                align-items-center justify-content-center"
+                        style="height:220px;">
+                        No Image Available
+                    </div>
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ doctor.name }}</h5>
+
+                    <p class="text-primary">
+                        {{ doctor.specialization }}
+                    </p>
+
+                    <p>
+                        <strong>Experience:</strong>
+                        {{ doctor.experience }} Years
+                    </p>
+
+                    <p class="card-text">{{ doctor.about }}</p>
+                    <!-- Edit and Delete Buttons -->
+                    <hr>
+                        <!--<div class="card-footer bg-white">-->
+
+                            <div class="d-flex justify-content-end gap-2">
+                                
+                                <a href="{% url 'edit_doctor' doctor.id %}"
+                                class="btn btn-warning btn-sm">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </a>
+
+                                <button type="button"
+                                        class="btn btn-danger btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteDoctorModal"
+                                        data-doctor-id="{{ doctor.id }}"
+                                        data-doctor-name="{{ doctor.name }}"
+                                        data-delete-url="{% url 'delete_doctor' doctor.id %}">
+                                    <i class="fa-solid fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        <!--</div>-->
+
+                </div>
+
+            </div>
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <h5>No doctors available.</h5>
+        </div>
+
+        {% endfor %}
+
+            </div> <!-- End row -->
+
+            <hr>
+
+            <!-- Bottom Buttons -->
+            <div class="d-flex justify-content-between mt-3">
+
+                <a href="{% url 'all_doctors' %}"
+                   class="btn btn-primary">
+                    View All Doctors
+                </a>
+
+            </div>
+
+        </div> <!-- End inner container -->
+
+    </div> <!-- End doctors jumbotron -->
+
+</div> <!-- End main container -->
+{% include 'delete_doc.html' %}
+{% endblock %}

@@ -1,0 +1,243 @@
+
+{% extends 'layout/base.html' %}
+{% block 'content' %}
+
+<div class="container mt-5">
+
+    <div class="jumbotron bg-light p-4 rounded shadow-sm">
+
+        <h2>Current Appointments</h2>
+        <p class="text-muted">List of all patient appointments</p>
+        <hr>
+
+        <h5>Today's Date: {{ today }}</h5>
+
+        <!-- Date Filter and Search -->
+        <form method="GET" class="row g-3 mt-3 mb-3">
+
+            <div class="col-md-4">
+                <label class="form-label">Filter by Date</label>
+                <input type="date"
+                       name="date"
+                       class="form-control"
+                       value="{{ selected_date }}">
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label">Search Appointment</label>
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Patient name or Doctor name"
+                       value="{{ search_query }}">
+            </div>
+
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+
+                <a href="{% url 'all_appointments' %}"
+                   class="btn btn-secondary">
+                    <i class="fa-solid fa-arrows-rotate"></i> Reset
+                </a>
+            </div>
+
+        </form>
+
+        <!-- Appointments Table -->
+        <div class="table-responsive mt-4">
+
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Sl. No.</th>
+                        <th>Patient Name</th>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Visiting Time</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>View</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for appointment in appointments %}
+
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ appointment.patient_name }}</td>
+
+                        <td>{{ appointment.doctor.name }}</td>
+
+                        <td>{{ appointment.doctor.specialization }}</td>
+
+                        <td>
+                            {{ appointment.visiting_time|time:"h:i A" }}
+                        </td>
+
+                        <td>
+                            {{ appointment.appointment_date|date:"d/m/Y" }}
+                        </td>
+
+                        <td>
+                            {% if appointment.status == 'Upcoming' %}
+                                <span class="badge bg-primary">Upcoming</span>
+
+                            {% elif appointment.status == 'Done' %}
+                                <span class="badge bg-success">Done</span>
+
+                            {% elif appointment.status == 'Cancelled' %}
+                                <span class="badge bg-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- View Button -->
+                        <td>
+                            <button type="button"
+                                    class="btn btn-info btn-sm text-white"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#appointmentModal"
+
+                                    data-patient="{{ appointment.patient_name }}"
+                                    data-doctor="{{ appointment.doctor.name }}"
+                                    data-specialization="{{ appointment.doctor.specialization }}"
+                                    data-qualification="{{ appointment.doctor.qualification }}"
+                                    data-time="{{ appointment.visiting_time|time:'h:i A' }}"
+                                    data-date="{{ appointment.appointment_date|date:'d/m/Y' }}"
+                                    data-status="{{ appointment.status }}">
+
+                                View
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="text-center text-muted p-4">
+                            No appointments found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Appointment Details Modal -->
+<div class="modal fade" id="appointmentModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title">Appointment Details</h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    <strong>Patient Name:</strong>
+                    <span id="modalPatient"></span>
+                </p>
+
+                <p>
+                    <strong>Doctor Name:</strong>
+                    <span id="modalDoctor"></span>
+                </p>
+
+                <p>
+                    <strong>Specialization:</strong>
+                    <span id="modalSpecialization"></span>
+                </p>
+
+                <p>
+                    <strong>Qualification:</strong>
+                    <span id="modalQualification"></span>
+                </p>
+
+                <p>
+                    <strong>Appointment Date:</strong>
+                    <span id="modalDate"></span>
+                </p>
+
+                <p>
+                    <strong>Visiting Time:</strong>
+                    <span id="modalTime"></span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span id="modalStatus"></span>
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-danger"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript to display selected appointment details -->
+<script>
+    const appointmentModal = document.getElementById('appointmentModal');
+
+    appointmentModal.addEventListener('show.bs.modal', function(event) {
+
+        const button = event.relatedTarget;
+
+        document.getElementById('modalPatient').textContent =
+            button.getAttribute('data-patient');
+
+        document.getElementById('modalDoctor').textContent =
+            button.getAttribute('data-doctor');
+
+        document.getElementById('modalSpecialization').textContent =
+            button.getAttribute('data-specialization');
+
+        document.getElementById('modalQualification').textContent =
+            button.getAttribute('data-qualification');
+
+        document.getElementById('modalDate').textContent =
+            button.getAttribute('data-date');
+
+        document.getElementById('modalTime').textContent =
+            button.getAttribute('data-time');
+
+        document.getElementById('modalStatus').textContent =
+            button.getAttribute('data-status');
+
+    });
+</script>
+
+{% endblock %}

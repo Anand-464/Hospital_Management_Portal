@@ -1,0 +1,108 @@
+{% extends 'layout/base.html' %}
+
+{% block 'content' %}
+
+<div class="container ">
+
+    <div class="row justify-content-center align-items-center"
+         style="min-height: 100vh;">
+
+        <div class="col-md-5 col-lg-4">
+
+            <!-- Login Card -->
+            <div class="card border-0 shadow-lg rounded-4">
+
+                <!-- Card Header -->
+                <div class="card-header text-white text-center py-4 rounded-top-4"
+                     style="background-color: #183B63;">
+
+                    <i class="fa-solid fa-shield-halved fa-2x"></i>
+
+                    <h4 class="fw-bold mt-2 mb-1">
+                        Administrator Login
+                    </h4>
+
+                    <small class="text-light">
+                        Login to access your dashboard
+                    </small>
+
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body p-4">
+
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        <!-- Email -->
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <div class="input-group">
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter your email"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <div class="input-group">         
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter your password"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <!-- Login Button -->
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100 py-2 fw-semibold"
+                            style="background-color: #183B63; border-color: #183B63;">
+
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            Login
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- Card Footer -->
+                <div class="card-footer bg-light text-center py-3 border-0 rounded-bottom-4">
+
+                    <small class="text-muted">
+                        Hospital Management System
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
