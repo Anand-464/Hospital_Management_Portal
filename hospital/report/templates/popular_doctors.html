@@ -1,0 +1,83 @@
+
+{% extends 'layout/base.html' %}
+
+{% block 'content' %}
+
+<div class="container mt-4">
+
+    <div class="jumbotron bg-light p-4 rounded shadow-sm">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+            <div>
+                <h2>Most Popular Doctors</h2>
+                <p class="text-muted">
+                    Doctors ranked according to their total appointments.
+                </p>
+            </div>
+
+        </div>
+
+        
+
+        <div class="table-responsive mt-3">
+
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Sl. No.</th>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Total Bookings</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for doctor in doctors %}
+
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ doctor.name }}</td>
+                        <td>{{ doctor.specialization }}</td>
+                        <td>
+                            <span class="badge bg-primary">
+                                {{ doctor.total_bookings }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            No doctors found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+        <hr>
+
+        <div class="d-flex justify-content-between">
+
+            <a href="{% url 'reports_home' %}" class="btn btn-secondary mt-2">
+                <i class="fa-solid fa-left-long"></i> Back to Reports
+            </a>
+
+            <a href="{% url 'popular_doctors_pdf' %}" class="btn btn-success mt-2">
+                <i class="fa-solid fa-download"></i> Download PDF
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

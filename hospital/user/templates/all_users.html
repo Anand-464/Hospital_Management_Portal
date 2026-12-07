@@ -22,7 +22,7 @@
             </div>
 
             <div class="col-md-4">
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-success">
                     <i class="fa-solid fa-magnifying-glass"></i> Search
                 </button>
 
@@ -65,8 +65,7 @@
                         <td>{{ profile.phone_number }}</td>
 
                         <td>
-                            <a href="{% url 'user_profile' profile.id %}"
-                               class="btn btn-info btn-sm text-white">
+                            <a href="{% url 'user_profile' profile.id %}" class="btn btn-info btn-sm text-white">
                                 View
                             </a>
                         </td>

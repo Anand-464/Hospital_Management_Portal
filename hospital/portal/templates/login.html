@@ -2,7 +2,42 @@
 
 {% block 'content' %}
 
-<div class="container ">
+<style>
+    /* Login card fade-out */
+    .login-card {
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .login-card.fade-out {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    /* Login loading screen */
+    #login-loader {
+        position: fixed;
+        inset: 0;
+        background: #ffffff;
+        z-index: 99999;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #login-loader.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+</style>
+
+<div class="container">
 
     <div class="row justify-content-center align-items-center"
          style="min-height: 100vh;">
@@ -10,7 +45,8 @@
         <div class="col-md-5 col-lg-4">
 
             <!-- Login Card -->
-            <div class="card border-0 shadow-lg rounded-4">
+            <div class="card border-0 shadow-lg rounded-4 login-card"
+                 id="login-card">
 
                 <!-- Card Header -->
                 <div class="card-header text-white text-center py-4 rounded-top-4"
@@ -30,9 +66,23 @@
 
                 <!-- Card Body -->
                 <div class="card-body p-4">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-danger alert-dismissible fade show"
+                                role="alert">
 
+                                {{ message }}
 
-                    <form method="post">
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="alert">
+                                </button>
+
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" id="login-form">
 
                         {% csrf_token %}
 
@@ -61,7 +111,7 @@
                                 Password
                             </label>
 
-                            <div class="input-group">         
+                            <div class="input-group">
 
                                 <input
                                     type="password"
@@ -77,6 +127,7 @@
                         <button
                             type="submit"
                             class="btn btn-primary w-100 py-2 fw-semibold"
+                            id="login-button"
                             style="background-color: #183B63; border-color: #183B63;">
 
                             <i class="bi bi-box-arrow-in-right me-2"></i>
@@ -104,5 +155,51 @@
     </div>
 
 </div>
+
+
+<!-- Login Loading Animation -->
+<div id="login-loader">
+
+    <l-cardio
+        size="65"
+        stroke="4"
+        speed="1"
+        color="#087F8C">
+    </l-cardio>
+
+    <h5 class="mt-4 fw-semibold" style="color: #183B63;">
+        Authenticating...
+    </h5>
+
+    <p class="text-muted">
+        Please wait while we open your dashboard.
+    </p>
+
+</div>
+
+
+<!-- Login Animation Script -->
+<script>
+    const loginForm = document.getElementById("login-form");
+
+    loginForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const loginCard = document.getElementById("login-card");
+        const loader = document.getElementById("login-loader");
+        const loginButton = document.getElementById("login-button");
+
+        loginButton.disabled = true;
+
+        loginCard.classList.add("fade-out");
+        loader.classList.add("show");
+
+        setTimeout(function () {
+            loginForm.submit();
+        }, 2000);
+
+    });
+</script>
 
 {% endblock %}

@@ -8,6 +8,7 @@ from appointment.models import Appointment
 from django.views.decorators.http import require_POST
 from django.db.models import Count, Q, Sum
 from doctor.models import Doctor
+from django.contrib import messages
 
 
 @login_required(login_url="admin_login")
@@ -30,23 +31,40 @@ def home(request):
 
 def admin_login(request):
 
-    if request.method == "POST":
+    if request.method == 'POST':
 
-        email = request.POST["email"]
-        password = request.POST["password"]
+        email = request.POST.get('email')
+        password = request.POST.get('password')
 
+        # Authenticate user
         user = authenticate(
+            request,
             username=email,
             password=password
         )
 
-        if user:
+        if user is not None:
 
+            # Allow only superusers
             if user.is_superuser:
-                login(request, user)
-                return redirect("home")
 
-    return render(request, "login.html")
+                login(request, user)
+
+                return redirect('home')
+
+            else:
+                messages.error(
+                    request,
+                    "Access Denied! Only administrators can login."
+                )
+
+        else:
+            messages.error(
+                request,
+                "Invalid email or password."
+            )
+
+    return render(request, 'login.html')
 
 
 @login_required(login_url="admin_login")
