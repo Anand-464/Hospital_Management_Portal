@@ -1,0 +1,231 @@
+
+/* Main Login Page */
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eaf4ff, #f4faff, #dceeff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Login Card */
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    padding: 40px 42px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(20, 75, 130, 0.12);
+}
+
+/* Header */
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-logo {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e8f3ff;
+    color: #0875ce;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+}
+
+.login-header h2 {
+    color: #12345a;
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* Divider */
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1684d5;
+    font-size: 18px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    height: 1px;
+    background: #d9e7f5;
+    flex: 1;
+}
+
+/* Input Fields */
+.login-field {
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    display: block;
+    color: #203b5b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.login-field label i {
+    color: #1684d5;
+    width: 22px;
+    margin-right: 5px;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #cbd9e8;
+    border-radius: 8px;
+    background: #fbfdff;
+    color: #34495e;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.login-field input:focus {
+    border-color: #1684d5;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(22, 132, 213, 0.12);
+}
+
+/* Password */
+.login-password-wrapper {
+    position: relative;
+}
+
+.login-password-wrapper input {
+    padding-right: 45px;
+}
+
+.login-password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #58718c;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Remember Me */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 25px;
+    font-size: 13px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #58718c;
+    cursor: pointer;
+}
+
+.remember-label input {
+    accent-color: #0875ce;
+    cursor: pointer;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #0875ce, #1459a8);
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-btn i {
+    margin-right: 9px;
+}
+
+.login-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #075da5, #104783);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(8, 117, 206, 0.2);
+}
+
+.login-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Response Message */
+.login-message {
+    background: #e8f5ff;
+    color: #1459a8;
+    border-left: 4px solid #1684d5;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Footer */
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5edf5;
+    color: #718096;
+    font-size: 14px;
+}
+
+.login-footer a {
+    color: #0875ce;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    .login-header h2 {
+        font-size: 25px;
+    }
+
+    .login-page {
+        padding: 20px 12px;
+    }
+
+    .login-options {
+        font-size: 12px;
+    }
+}

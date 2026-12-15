@@ -21,12 +21,13 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('portal.urls')),
-    path('doctor/', include('doctor.urls')),
-    path('appointments/', include('appointment.urls')),
-    path('user/', include('user.urls')),
-    path('report/', include('report.urls')),
+    path( 'admin/', admin.site.urls),
+    path( '', include('portal.urls')),
+    path( 'doctor/', include('doctor.urls')),
+    path( 'appointments/', include('appointment.urls')),
+    path( 'user/', include('user.urls')),
+    path( 'report/', include('report.urls')),
+    path( "api/", include("api.urls")),
 ]
 
 if settings.DEBUG:

@@ -1,0 +1,497 @@
+
+/* MAIN PAGE */
+
+.doctor-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 5%;
+    background: #f7faff;
+    color: #183153;
+}
+
+/* PAGE HEADER */
+
+.doctor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 40px;
+    background: linear-gradient(120deg, #e8f4ff, #f3f9ff);
+    border-radius: 20px;
+    margin-bottom: 35px;
+}
+
+.doctor-subtitle {
+    color: #1684c7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.doctor-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 12px 0;
+    color: #17365d;
+}
+
+.doctor-header p {
+    color: #718198;
+    font-size: 15px;
+    margin: 0;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.doctor-header-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1684c7;
+    font-size: 45px;
+    box-shadow: 0 10px 25px rgba(30, 75, 120, 0.08);
+}
+
+/* SEARCH AND FILTER */
+
+.doctor-filter-section {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.doctor-search,
+.doctor-specialization {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e2eaf2;
+    border-radius: 10px;
+    padding: 0 16px;
+    height: 50px;
+}
+
+.doctor-search {
+    flex: 1;
+}
+
+.doctor-search i,
+.doctor-specialization i {
+    color: #1684c7;
+}
+
+.doctor-search input,
+.doctor-specialization select {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    color: #344b66;
+    font-size: 14px;
+}
+
+.doctor-search input::placeholder {
+    color: #a0adbd;
+}
+
+.doctor-specialization {
+    width: 250px;
+}
+
+.doctor-specialization select {
+    cursor: pointer;
+}
+
+/* RESULT COUNT */
+
+.doctor-results {
+    color: #8190a4;
+    font-size: 14px;
+    margin: 22px 0;
+}
+
+.doctor-results strong {
+    color: #1684c7;
+}
+
+/* DOCTOR GRID */
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* DOCTOR CARD */
+
+.doctor-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #eaf0f6;
+    box-shadow: 0 7px 25px rgba(30, 75, 120, 0.05);
+    transition: 0.3s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(30, 75, 120, 0.12);
+}
+
+.doctor-card-top {
+    min-height: 155px;
+    background: linear-gradient(135deg, #e5f4ff, #d5ecfc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.doctor-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: white;
+    color: #1684c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 8px 20px rgba(30, 75, 120, 0.1);
+}
+
+.doctor-specialty-badge {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: white;
+    color: #1684c7;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* CARD BODY */
+
+.doctor-card-body {
+    padding: 23px;
+}
+
+.doctor-card-body h3 {
+    font-size: 19px;
+    font-weight: 750;
+    color: #183153;
+    margin-bottom: 7px;
+}
+
+.doctor-specialty {
+    color: #1684c7;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.doctor-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 13px;
+    color: #718198;
+    font-size: 13px;
+}
+
+.doctor-detail i {
+    color: #1684c7;
+    width: 16px;
+    text-align: center;
+}
+
+.doctor-fee {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #edf1f6;
+    padding-top: 17px;
+    margin-top: 20px;
+    color: #718198;
+    font-size: 13px;
+}
+
+.doctor-fee strong {
+    color: #1684c7;
+    font-size: 17px;
+}
+
+/* LOADING */
+
+.doctor-loading {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #718198;
+    gap: 15px;
+}
+
+.doctor-spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #dceefa;
+    border-top-color: #1684c7;
+    border-radius: 50%;
+    animation: doctor-spin 0.8s linear infinite;
+}
+
+@keyframes doctor-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ERROR AND EMPTY STATES */
+
+.doctor-error,
+.doctor-empty {
+    background: white;
+    padding: 55px 20px;
+    border-radius: 15px;
+    text-align: center;
+    color: #718198;
+    border: 1px solid #eaf0f6;
+}
+
+.doctor-error > i,
+.doctor-empty > i {
+    font-size: 40px;
+    color: #1684c7;
+    margin-bottom: 15px;
+}
+
+.doctor-empty h3 {
+    color: #183153;
+    font-size: 20px;
+}
+
+.doctor-empty p {
+    font-size: 14px;
+}
+
+.doctor-error button {
+    border: none;
+    background: #1684c7;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.doctor-error button:hover {
+    background: #086ba9;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    .doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .doctor-page {
+        padding: 18px 15px;
+    }
+
+    .doctor-header {
+        padding: 28px 22px;
+    }
+
+    .doctor-header h1 {
+        font-size: 27px;
+    }
+
+    .doctor-header-icon {
+        display: none;
+    }
+
+    .doctor-filter-section {
+        flex-direction: column;
+    }
+
+    .doctor-search,
+    .doctor-specialization {
+        width: 100%;
+    }
+
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* DOCTOR DETAILS BUTTON */
+
+.doctor-details-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+    background: #1684c7;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.doctor-details-btn:hover {
+    background: #086ba9;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+
+/* DOCTOR PAGINATION */
+
+.doctor-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 35px;
+    padding: 20px 22px;
+    background: white;
+    border: 1px solid #eaf0f6;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(30, 75, 120, 0.04);
+}
+
+.doctor-pagination-info {
+    color: #8190a4;
+    font-size: 14px;
+}
+
+.doctor-pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.doctor-pagination-buttons button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #e2eaf2;
+    border-radius: 8px;
+    background: white;
+    color: #52677f;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.doctor-pagination-buttons button:hover:not(:disabled) {
+    background: #edf6ff;
+    color: #1684c7;
+    border-color: #1684c7;
+}
+
+.doctor-pagination-buttons button.current-page {
+    background: #1684c7;
+    color: white;
+    border-color: #1684c7;
+    box-shadow: 0 4px 10px rgba(22, 132, 199, 0.2);
+}
+
+.doctor-pagination-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: #f5f7fa;
+}
+
+/* RESPONSIVE PAGINATION */
+
+@media (max-width: 550px) {
+    .doctor-pagination {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .doctor-pagination-info {
+        font-size: 13px;
+    }
+
+    .doctor-pagination-buttons {
+        gap: 5px;
+    }
+
+    .doctor-pagination-buttons button {
+        min-width: 33px;
+        height: 33px;
+    }
+}
+
+
+
+
+/* SPECIALIZATION DROPDOWN FIX */
+
+.doctor-specialization select.specialization-select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 25px 0 0;
+
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+
+    background-color: transparent !important;
+    color: #344b66;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    /* Custom dropdown arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23718198' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+
+    background-repeat: no-repeat !important;
+    background-position: right center !important;
+}
+
+/* Remove focus outline */
+.doctor-specialization select.specialization-select:focus,
+.doctor-specialization select.specialization-select:focus-visible,
+.doctor-specialization select.specialization-select:active {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Dropdown options */
+.doctor-specialization select.specialization-select option {
+    background: #ffffff;
+    color: #344b66;
+}

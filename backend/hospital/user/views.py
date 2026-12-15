@@ -44,9 +44,9 @@ def user_profile(request, user_id):
     )
 
     appointments = Appointment.objects.filter(
-        patient_name__iexact=full_name
-    ).select_related('doctor').order_by('-appointment_date')
-
+        user=user_profile.user
+    ).select_related('doctor').order_by('-appointment_date')    
+    
     return render(request, 'user_profile.html', {
         'user_profile': user_profile,
         'appointments': appointments

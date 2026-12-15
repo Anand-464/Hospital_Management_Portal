@@ -1,8 +1,18 @@
 from django.db import models
 from doctor.models import Doctor
+from django.conf import settings
+
 
 
 class Appointment(models.Model):
+    
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='appointments',
+        null=True,
+        blank=True
+    )
 
     STATUS_CHOICES = [
         ('Upcoming', 'Upcoming'),
@@ -14,7 +24,7 @@ class Appointment(models.Model):
 
     doctor = models.ForeignKey(
         Doctor,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name='appointments'
     )
 

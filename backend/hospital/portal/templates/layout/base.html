@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,7 @@
     <!-- Hospital favicon -->
     <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
 
-    <!--Ui ball-->
+    <!-- UI loader -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/ldrs/dist/auto/cardio.js"></script>
 
     <!-- Font Awesome -->
@@ -32,7 +33,6 @@
 
 <body>
 
-
 {% if user.is_authenticated %}
 
 <div class="dashboard-wrapper">
@@ -40,7 +40,9 @@
     <!-- Sidebar -->
     <aside class="sidebar">
 
+        <!-- Brand -->
         <div class="brand">
+
             <div class="brand-logo">
                 <svg viewBox="0 0 40 40" width="35" height="35" fill="none">
                     <rect width="40" height="40" rx="12" fill="#E6F7F7"/>
@@ -52,44 +54,77 @@
                 <h5>MediCare</h5>
                 <span>Hospital Portal</span>
             </div>
+
         </div>
 
         <div class="sidebar-heading">MAIN MENU</div>
 
+        <!-- Navigation -->
         <nav class="sidebar-nav">
 
-            <a href="{% url 'home' %}" class="nav-link active">
-                <span class="nav-icon"><i class="fa-solid fa-house-user"></i></span>
+            <a href="{% url 'home' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-house-user"></i>
+                </span>
+
                 Home
             </a>
 
-            <a href="{% url 'dashboard' %}" class="nav-link">
-                <span class="nav-icon"><i class="fa-solid fa-chart-column"></i></span>
+            <a href="{% url 'dashboard' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-chart-column"></i>
+                </span>
+
                 Dashboard
             </a>
 
-            <a href="{% url 'all_doctors' %}" class="nav-link">
-                <span class="nav-icon"><i class="fa-solid fa-user-doctor"></i></span>
+            <a href="{% url 'all_doctors' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'all_doctors' %}active{% endif %}">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </span>
+
                 Doctors
             </a>
 
-            <a href="{% url 'all_appointments' %}" class="nav-link">
-                <span class="nav-icon"><i class="fa-regular fa-calendar-days"></i></span>
+            <a href="{% url 'all_appointments' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'all_appointments' %}active{% endif %}">
+
+                <span class="nav-icon">
+                    <i class="fa-regular fa-calendar-days"></i>
+                </span>
+
                 Appointments
             </a>
 
-            <a href="{% url 'all_users' %}" class="nav-link">
-                <span class="nav-icon"><i class="fa-solid fa-circle-user"></i></span>
+            <a href="{% url 'all_users' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'all_users' or request.resolver_match.url_name == 'user_profile' %}active{% endif %}">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-circle-user"></i>
+                </span>
+
                 Users
             </a>
 
-            <a href="{% url 'reports_home' %}" class="nav-link">
-                <span class="nav-icon"><i class="fa-solid fa-clipboard"></i></span>
+            <a href="{% url 'reports_home' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'reports_home' %}active{% endif %}">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-clipboard"></i>
+                </span>
+
                 Reports
             </a>
 
         </nav>
 
+        <!-- Fixed Logout -->
         <div class="sidebar-bottom">
 
             <a href="#"
@@ -100,6 +135,7 @@
                 <span class="nav-icon">
                     <i class="fa-solid fa-right-from-bracket"></i>
                 </span>
+
                 Logout
             </a>
 
@@ -119,13 +155,18 @@
             </div>
 
             <div class="navbar-actions">
+
                 <div class="admin-profile">
+
                     <div class="admin-avatar">A</div>
+
                     <div>
                         <strong>Administrator</strong>
                         <small>Admin</small>
                     </div>
+
                 </div>
+
             </div>
 
         </header>

@@ -1,0 +1,443 @@
+
+.booking-page {
+    min-height: 100vh;
+    padding: 45px 20px 70px;
+    background: linear-gradient(135deg, #f0f6ff, #f8fbff);
+}
+
+.booking-container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.booking-label {
+    display: inline-block;
+    color: #287bc1;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.booking-heading h1 {
+    color: #142d4e;
+    font-size: 34px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.booking-heading p {
+    color: #718096;
+    font-size: 15px;
+}
+
+.booking-card {
+    background: #ffffff;
+    border: 1px solid #e5edf7;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 12px 40px rgba(31, 74, 120, 0.08);
+}
+
+.booking-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 25px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.booking-header-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf4ff;
+    color: #287bc1;
+    border-radius: 14px;
+    font-size: 21px;
+}
+
+.booking-card-header h2 {
+    color: #183453;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.booking-card-header p {
+    color: #8492a6;
+    font-size: 13px;
+    margin: 0;
+}
+
+.booking-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 23px;
+}
+
+.booking-form-group label {
+    color: #304761;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.booking-input-wrapper {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+    border: 1px solid #dce6f1;
+    border-radius: 11px;
+    background: #fbfdff;
+    transition: 0.25s ease;
+}
+
+.booking-input-wrapper:focus-within {
+    border-color: #398bd0;
+    box-shadow: 0 0 0 3px rgba(57, 139, 208, 0.10);
+    background: #ffffff;
+}
+
+.booking-input-wrapper > i {
+    color: #398bd0;
+    font-size: 16px;
+}
+
+.booking-input-wrapper input,
+.booking-input-wrapper select {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    border: none;
+    background: transparent;
+    color: #304761;
+    font-size: 14px;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.booking-input-wrapper select {
+    cursor: pointer;
+}
+
+.booking-input-wrapper input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
+.booking-doctor-preview {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    margin-top: -7px;
+    margin-bottom: 25px;
+    border: 1px solid #dcecff;
+    background: #f3f8ff;
+    border-radius: 13px;
+}
+
+.booking-doctor-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dceeff;
+    color: #287bc1;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.booking-doctor-preview h3 {
+    color: #193b60;
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+.booking-doctor-preview p {
+    color: #3982bd;
+    font-size: 13px;
+    margin: 0 0 3px;
+}
+
+.booking-doctor-preview span {
+    color: #8492a6;
+    font-size: 12px;
+}
+
+.booking-fields-row {
+    display: flex;
+    gap: 20px;
+}
+
+.booking-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #d04444;
+    font-size: 13px;
+}
+
+.booking-error i {
+    margin-top: 2px;
+}
+
+.booking-submit-btn {
+    width: 100%;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #287bc1, #185a9b);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.booking-submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(40, 123, 193, 0.25);
+}
+
+.booking-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.booking-button-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: bookingSpin 0.7s linear infinite;
+}
+
+.booking-note {
+    text-align: center;
+    color: #8a9aad;
+    font-size: 12px;
+    margin: 18px 0 0;
+}
+
+.booking-note i {
+    color: #398bd0;
+    margin-right: 6px;
+}
+
+/* Success popup */
+
+.booking-success-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(14, 35, 58, 0.38);
+    animation: bookingOverlayIn 0.3s ease;
+}
+
+.booking-success-popup {
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 28px;
+    background: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+    animation: bookingPopupIn 0.4s ease;
+}
+
+.booking-success-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e4f8eb;
+    color: #20a65a;
+    font-size: 30px;
+    animation: bookingSuccessPulse 0.6s ease;
+}
+
+.booking-success-popup h2 {
+    color: #183d2a;
+    font-size: 22px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.booking-success-popup p {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.booking-success-popup span {
+    color: #20a65a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@keyframes bookingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bookingOverlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bookingPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes bookingSuccessPulse {
+    0% { transform: scale(0.6); }
+    70% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 600px) {
+    .booking-page {
+        padding: 30px 15px 50px;
+    }
+
+    .booking-heading h1 {
+        font-size: 27px;
+    }
+
+    .booking-card {
+        padding: 23px 18px;
+    }
+
+    .booking-fields-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+
+
+/* Doctor and time dropdown styling */
+.booking-input-wrapper select.booking-select,
+.booking-input-wrapper select.booking-time-select {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 12px 14px 12px 42px;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-color: transparent;
+    color: #26364a;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Remove browser default focus outline */
+.booking-input-wrapper select.booking-select:focus,
+.booking-input-wrapper select.booking-time-select:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* Dropdown options */
+.booking-input-wrapper select.booking-select option,
+.booking-input-wrapper select.booking-time-select option {
+    background-color: #ffffff;
+    color: #26364a;
+}
+
+/* Keep icons from interfering with dropdown clicks */
+.booking-input-wrapper > i {
+    pointer-events: none;
+}
+
+/* Date and time hint */
+.booking-field-hint {
+    display: block;
+    margin-top: 6px;
+    color: #758397;
+    font-size: 12px;
+}
+
+
+/* Fix the inner border of the Doctor dropdown */
+.booking-input-wrapper select#doctor,
+.booking-input-wrapper select#visitingTime {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Remove border during focus and selection */
+.booking-input-wrapper select#doctor:focus,
+.booking-input-wrapper select#doctor:focus-visible,
+.booking-input-wrapper select#doctor:active,
+.booking-input-wrapper select#visitingTime:focus,
+.booking-input-wrapper select#visitingTime:focus-visible,
+.booking-input-wrapper select#visitingTime:active {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Preserve the rounded outer input wrapper */
+.booking-input-wrapper {
+    overflow: hidden;
+}
+
+/* Keep dropdown text properly positioned */
+.booking-input-wrapper select#doctor,
+.booking-input-wrapper select#visitingTime {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 12px 14px;
+    color: #26364a;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}

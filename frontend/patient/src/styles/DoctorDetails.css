@@ -1,0 +1,344 @@
+
+/* MAIN PAGE */
+
+.doctor-details-page {
+    min-height: 100vh;
+    padding: 30px 5%;
+    background: #f7faff;
+    color: #183153;
+}
+
+/* BACK LINK */
+
+.doctor-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #1684c7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.doctor-back-link:hover {
+    color: #086ba9;
+}
+
+/* PROFILE CONTAINER */
+
+.doctor-profile {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #eaf0f6;
+    box-shadow: 0 10px 35px rgba(30, 75, 120, 0.06);
+}
+
+/* PROFILE HEADER */
+
+.doctor-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 45px;
+    background: linear-gradient(120deg, #e8f4ff, #f3f9ff);
+}
+
+.doctor-profile-avatar {
+    width: 135px;
+    height: 135px;
+    min-width: 135px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1684c7;
+    font-size: 65px;
+    box-shadow: 0 10px 25px rgba(30, 75, 120, 0.1);
+}
+
+.doctor-profile-label {
+    color: #1684c7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.doctor-profile-heading h1 {
+    color: #17365d;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 12px 0 5px;
+}
+
+.doctor-profile-heading > p {
+    color: #1684c7;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.doctor-profile-qualification {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #718198;
+    font-size: 14px;
+}
+
+/* PROFILE CONTENT */
+
+.doctor-profile-content {
+    padding: 35px 45px;
+}
+
+.doctor-profile-section {
+    padding: 10px 0 28px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.doctor-profile-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #183153;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.doctor-profile-section h2 i {
+    color: #1684c7;
+    font-size: 18px;
+}
+
+.doctor-profile-section > p {
+    color: #718198;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* PROFESSIONAL INFORMATION */
+
+.doctor-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.doctor-info-item {
+    background: #f7faff;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.doctor-info-item span {
+    display: block;
+    color: #8190a4;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.doctor-info-item strong {
+    color: #183153;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.doctor-info-item .doctor-consultation-fee {
+    color: #1684c7;
+    font-size: 18px;
+}
+
+/* CONTACT INFORMATION */
+
+.doctor-contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.doctor-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #718198;
+    font-size: 14px;
+}
+
+.doctor-contact-item i {
+    color: #1684c7;
+}
+
+/* BOOKING SECTION */
+
+.doctor-booking-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 27px;
+    border-radius: 13px;
+    background: #173f69;
+    color: white;
+}
+
+.doctor-booking-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.doctor-booking-section p {
+    color: #c6d9eb;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 500px;
+}
+
+.doctor-book-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    background: white;
+    color: #1684c7;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.doctor-book-btn:hover {
+    background: #e5f4ff;
+    color: #086ba9;
+    transform: translateY(-2px);
+}
+
+/* LOADING */
+
+.doctor-details-loading {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #718198;
+}
+
+.doctor-details-spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #dceefa;
+    border-top-color: #1684c7;
+    border-radius: 50%;
+    animation: doctor-details-spin 0.8s linear infinite;
+}
+
+@keyframes doctor-details-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ERROR / NOT FOUND */
+
+.doctor-details-message {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.doctor-details-message > i {
+    color: #1684c7;
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.doctor-details-message h3 {
+    color: #183153;
+    font-size: 23px;
+}
+
+.doctor-details-message p {
+    color: #718198;
+    font-size: 14px;
+}
+
+.doctor-back-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 22px;
+    background: #1684c7;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.doctor-back-btn:hover {
+    background: #086ba9;
+    color: white;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+    .doctor-details-page {
+        padding: 20px 15px;
+    }
+
+    .doctor-profile-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .doctor-profile-avatar {
+        width: 110px;
+        height: 110px;
+        min-width: 110px;
+        font-size: 52px;
+    }
+
+    .doctor-profile-heading h1 {
+        font-size: 25px;
+    }
+
+    .doctor-profile-content {
+        padding: 25px 20px;
+    }
+
+    .doctor-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-contact-list {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .doctor-booking-section {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .doctor-book-btn {
+        width: 100%;
+    }
+}

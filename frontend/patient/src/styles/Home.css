@@ -1,0 +1,695 @@
+
+/* =====================================
+   HOME PAGE
+===================================== */
+
+.home-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0 30px 40px;
+    background: transparent;
+    color: #101d3a;
+}
+
+.home-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.home-hero {
+    min-height: 540px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 0.65fr;
+    align-items: center;
+    gap: 15px;
+    padding: 55px 0 45px;
+    overflow: hidden;
+}
+
+.home-watermark {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    z-index: 0;
+    color: rgba(16, 75, 203, 0.035);
+    font-size: clamp(80px, 13vw, 180px);
+    font-weight: 900;
+    letter-spacing: -8px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.home-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 470px;
+}
+
+/* Tag */
+
+.home-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border: 1px solid #dce7ff;
+    border-radius: 50px;
+    background: #edf3ff;
+    color: #1454d1;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.home-tag i {
+    font-size: 14px;
+}
+
+/* Heading */
+
+.home-hero-content h1 {
+    margin: 27px 0 18px;
+    color: #101d3a;
+    font-size: clamp(37px, 4vw, 55px);
+    font-weight: 850;
+    line-height: 1.14;
+    letter-spacing: -1.8px;
+}
+
+.home-hero-content h1 span {
+    display: block;
+    color: #1454d1;
+}
+
+.home-hero-content > p {
+    max-width: 430px;
+    color: #64728d;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Buttons */
+
+.home-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.home-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 9px 8px 21px;
+    border-radius: 50px;
+    background: #1454d1;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 7px 18px rgba(20, 84, 209, 0.18);
+    transition: 0.25s ease;
+}
+
+.home-primary-btn span {
+    width: 33px;
+    height: 33px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1454d1;
+}
+
+.home-primary-btn:hover {
+    background: #073eae;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.home-secondary-btn {
+    padding: 13px 18px;
+    border: 1px solid #cbd9f5;
+    border-radius: 50px;
+    background: #ffffff;
+    color: #1454d1;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.home-secondary-btn:hover {
+    background: #e8efff;
+    color: #073eae;
+}
+
+/* Trust Text */
+
+.home-trust {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 28px;
+    color: #71809b;
+    font-size: 12px;
+}
+
+.home-trust i {
+    color: #1454d1;
+    font-size: 16px;
+}
+
+/* =====================================
+   DOCTOR VISUAL
+===================================== */
+
+.home-hero-visual {
+    min-height: 480px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Soft decorative circle behind doctors */
+
+.home-doctor-background {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #d6e4ff, #b5ceff);
+    opacity: 0.35;
+}
+
+/* Combined Male and Female Doctor Image */
+
+.home-doctor-illustration {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 490px;
+    height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    overflow: visible;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.home-doctor-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Floating Cards */
+
+.home-stat-card,
+.home-support-card {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 16px;
+    border: 1px solid #edf1fa;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 10px 30px rgba(16, 45, 100, 0.10);
+}
+
+.home-stat-card {
+    top: 65px;
+    left: -5px;
+}
+
+.home-support-card {
+    right: -10px;
+    bottom: 55px;
+}
+
+.home-stat-icon,
+.home-support-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eaf1ff;
+    color: #1454d1;
+    font-size: 18px;
+}
+
+.home-stat-card strong,
+.home-stat-card span,
+.home-support-card strong,
+.home-support-card span {
+    display: block;
+    white-space: nowrap;
+}
+
+.home-stat-card strong,
+.home-support-card strong {
+    color: #101d3a;
+    font-size: 12px;
+}
+
+.home-stat-card span,
+.home-support-card span {
+    margin-top: 4px;
+    color: #8190a8;
+    font-size: 10px;
+}
+
+/* =====================================
+   SIDE INFORMATION
+===================================== */
+
+.home-side-info {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 330px;
+    padding: 15px 0;
+}
+
+.home-patients-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #edf1fa;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(16, 45, 100, 0.07);
+}
+
+.home-patients-card > i {
+    color: #1454d1;
+    font-size: 27px;
+}
+
+.home-patients-card strong,
+.home-patients-card span {
+    display: block;
+    white-space: nowrap;
+}
+
+.home-patients-card strong {
+    color: #101d3a;
+    font-size: 12px;
+}
+
+.home-patients-card span {
+    margin-top: 4px;
+    color: #8190a8;
+    font-size: 10px;
+}
+
+.home-rating-card {
+    text-align: right;
+}
+
+.home-rating-stars {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: 9px;
+    color: #f4a62a;
+    font-size: 16px;
+}
+
+.home-rating-card strong {
+    color: #1454d1;
+    font-size: 12px;
+}
+
+/* =====================================
+   FEATURES
+===================================== */
+
+.home-features {
+    padding: 65px 0 55px;
+}
+
+.home-section-heading {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.home-section-heading > span {
+    color: #1454d1;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.home-section-heading h2 {
+    margin: 12px 0;
+    color: #101d3a;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.home-section-heading p {
+    color: #75839c;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.home-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.home-feature-card {
+    padding: 28px;
+    border: 1px solid #e8eef9;
+    border-radius: 19px;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(16, 45, 100, 0.045);
+    transition: 0.3s ease;
+}
+
+.home-feature-card:hover {
+    transform: translateY(-6px);
+    border-color: #cbdcff;
+    box-shadow: 0 15px 35px rgba(16, 45, 100, 0.09);
+}
+
+.home-feature-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    background: #eaf1ff;
+    color: #1454d1;
+    font-size: 22px;
+}
+
+.home-feature-card h3 {
+    margin-bottom: 11px;
+    color: #101d3a;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.home-feature-card p {
+    min-height: 65px;
+    margin-bottom: 18px;
+    color: #75839c;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.home-feature-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #1454d1;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.home-feature-card a i {
+    transition: transform 0.2s ease;
+}
+
+.home-feature-card a:hover i {
+    transform: translateX(5px);
+}
+
+/* =====================================
+   BOTTOM CTA
+===================================== */
+
+.home-cta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 35px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #0d347f, #1454d1);
+    color: #ffffff;
+}
+
+.home-cta-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.13);
+    font-size: 24px;
+}
+
+.home-cta-content {
+    flex: 1;
+}
+
+.home-cta h2 {
+    margin-bottom: 7px;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.home-cta p {
+    margin: 0;
+    color: #d2e0ff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.home-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 20px;
+    border-radius: 50px;
+    background: #ffffff;
+    color: #1454d1;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.home-cta-btn:hover {
+    transform: translateY(-3px);
+    background: #eaf1ff;
+    color: #073eae;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .home-hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .home-side-info {
+        display: none;
+    }
+
+    .home-stat-card {
+        left: -15px;
+    }
+
+    .home-support-card {
+        right: -5px;
+    }
+
+}
+
+/* =====================================
+   TABLET AND MOBILE
+===================================== */
+
+@media (max-width: 750px) {
+
+    .home-page {
+        padding: 0 17px 25px;
+    }
+
+    .home-container {
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    .home-hero {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 35px 0 20px;
+    }
+
+    .home-hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .home-hero-content h1 {
+        font-size: clamp(35px, 8vw, 48px);
+    }
+
+    .home-hero-content > p {
+        margin: 0 auto;
+    }
+
+    .home-buttons,
+    .home-trust {
+        justify-content: center;
+    }
+
+    .home-hero-visual {
+        min-height: 390px;
+    }
+
+    .home-doctor-background {
+        width: 280px;
+        height: 280px;
+    }
+
+    .home-doctor-illustration {
+        width: 100%;
+        max-width: 350px;
+        height: 370px;
+    }
+
+    .home-doctor-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .home-stat-card {
+        left: 0;
+        top: 30px;
+    }
+
+    .home-support-card {
+        right: 0;
+        bottom: 25px;
+    }
+
+    .home-features {
+        padding: 45px 0;
+    }
+
+    .home-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-feature-card p {
+        min-height: auto;
+    }
+
+    .home-cta {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        padding: 27px 20px;
+    }
+
+    .home-cta-content {
+        flex-basis: 100%;
+    }
+
+}
+
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 450px) {
+
+    .home-container {
+        padding: 17px;
+    }
+
+    .home-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .home-tag {
+        font-size: 9px;
+    }
+
+    .home-hero-content > p {
+        font-size: 13px;
+    }
+
+    .home-trust {
+        font-size: 10px;
+    }
+
+    .home-hero-visual {
+        min-height: 340px;
+    }
+
+    .home-doctor-illustration {
+        max-width: 300px;
+        height: 320px;
+    }
+
+    .home-stat-card,
+    .home-support-card {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .home-stat-card strong,
+    .home-support-card strong {
+        font-size: 10px;
+    }
+
+    .home-stat-card span,
+    .home-support-card span {
+        font-size: 9px;
+    }
+
+    .home-section-heading h2 {
+        font-size: 25px;
+    }
+
+    .home-cta h2 {
+        font-size: 19px;
+    }
+
+}

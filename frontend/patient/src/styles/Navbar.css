@@ -1,0 +1,632 @@
+
+/* =====================================
+   MEDICARE NAVBAR
+===================================== */
+
+.portal-navbar {
+    width: 100%;
+    min-height: 76px;
+
+    padding: 12px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 60px;
+
+    box-shadow:
+        0 8px 30px rgba(6, 20, 61, 0.08),
+        0 2px 8px rgba(16, 75, 203, 0.04);
+
+    position: relative;
+    z-index: 1000;
+}
+
+/* =====================================
+   BRAND
+===================================== */
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    color: #101D3A;
+    text-decoration: none;
+
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+
+    transition: 0.25s ease;
+}
+
+.navbar-brand:hover {
+    color: #104BCB;
+}
+
+.navbar-brand-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #104BCB,
+        #2878F0
+    );
+
+    color: #ffffff;
+    border-radius: 14px;
+
+    font-size: 23px;
+
+    box-shadow: 0 5px 14px rgba(16, 75, 203, 0.2);
+}
+
+.navbar-brand-text {
+    line-height: 1.1;
+}
+
+.navbar-brand small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8290A7;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* =====================================
+   NAVIGATION LINKS
+===================================== */
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+}
+
+.navbar-link {
+    position: relative;
+
+    padding: 10px 0;
+
+    color: #52627C;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: color 0.25s ease;
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+    color: #104BCB;
+}
+
+.navbar-link::after {
+    content: "";
+
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: #104BCB;
+    border-radius: 5px;
+
+    transition: width 0.25s ease;
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+    width: 100%;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-login-btn,
+.navbar-register-btn,
+.navbar-logout-btn {
+    min-height: 44px;
+
+    padding: 10px 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+}
+
+/* Login */
+
+.navbar-login-btn {
+    color: #104BCB;
+    background: #F0F5FF;
+
+    border: 1px solid #DCE8FF;
+}
+
+.navbar-login-btn:hover {
+    color: #ffffff;
+    background: #104BCB;
+    border-color: #104BCB;
+}
+
+/* Register */
+
+.navbar-register-btn,
+.navbar-logout-btn {
+    color: #ffffff;
+
+    background: linear-gradient(
+        120deg,
+        #104BCB,
+        #2878F0
+    );
+
+    border: 1px solid #104BCB;
+
+    box-shadow: 0 5px 14px rgba(16, 75, 203, 0.16);
+}
+
+.navbar-register-btn:hover,
+.navbar-logout-btn:hover {
+    color: #ffffff;
+
+    background: #063BAA;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(16, 75, 203, 0.24);
+}
+
+/* Circular Arrow */
+
+.navbar-arrow {
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    color: #104BCB;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+
+    transition: transform 0.25s ease;
+}
+
+.navbar-register-btn:hover .navbar-arrow {
+    transform: rotate(45deg);
+}
+
+/* Logout */
+
+.navbar-logout-btn {
+    cursor: pointer;
+}
+
+/* =====================================
+   LOGOUT CONFIRMATION POPUP
+===================================== */
+
+.logout-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(6, 20, 61, 0.65);
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    animation: logoutFadeIn 0.25s ease;
+}
+
+.logout-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 430px;
+
+    padding: 40px 34px 32px;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #F4F8FF
+    );
+
+    border: 1px solid #E4ECFA;
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+
+    animation: logoutSlideIn 0.35s ease;
+}
+
+/* Close Button */
+
+.logout-close {
+    position: absolute;
+    top: 17px;
+    right: 18px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #EAF1FF;
+    color: #52627C;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.logout-close:hover {
+    background: #DCE8FF;
+    color: #104BCB;
+
+    transform: rotate(90deg);
+}
+
+/* Logout Icon */
+
+.logout-modal-icon {
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #DCE9FF,
+        #EFF5FF
+    );
+
+    color: #104BCB;
+
+    font-size: 29px;
+
+    box-shadow: 0 0 0 8px #F0F5FF;
+}
+
+/* Label */
+
+.logout-modal-label {
+    display: inline-block;
+
+    margin-bottom: 9px;
+
+    color: #2878F0;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* Heading */
+
+.logout-modal h2 {
+    margin-bottom: 12px;
+
+    color: #101D3A;
+
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* Description */
+
+.logout-modal p {
+    margin-bottom: 9px;
+
+    color: #52627C;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.logout-subtext {
+    display: block;
+
+    margin-bottom: 27px;
+
+    color: #8795AB;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Popup Buttons */
+
+.logout-modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.logout-modal-actions button {
+    flex: 1;
+
+    min-height: 46px;
+    padding: 12px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+/* Cancel */
+
+.logout-cancel-btn {
+    background: #EAF1FF;
+    color: #104BCB;
+}
+
+.logout-cancel-btn:hover {
+    background: #DCE8FF;
+    transform: translateY(-2px);
+}
+
+/* Confirm */
+
+.logout-confirm-btn {
+    background: linear-gradient(
+        120deg,
+        #104BCB,
+        #2878F0
+    );
+
+    color: #ffffff;
+
+    box-shadow: 0 5px 14px rgba(16, 75, 203, 0.2);
+}
+
+.logout-confirm-btn:hover {
+    background: #063BAA;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(16, 75, 203, 0.25);
+}
+
+/* Disabled */
+
+.logout-modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes logoutFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes logoutSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .portal-navbar {
+        gap: 15px;
+        padding: 12px 20px;
+    }
+
+    .navbar-links {
+        gap: 20px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .portal-navbar {
+        flex-wrap: wrap;
+        border-radius: 24px;
+        padding: 14px 20px;
+        gap: 14px;
+    }
+
+    .navbar-links {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 25px;
+
+        border-top: 1px solid #EAF0FA;
+        padding-top: 12px;
+    }
+
+    .navbar-actions {
+        margin-left: auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .portal-navbar {
+        padding: 12px 14px;
+        border-radius: 20px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+        gap: 8px;
+    }
+
+    .navbar-brand-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .navbar-brand small {
+        font-size: 9px;
+    }
+
+    .navbar-login-btn,
+    .navbar-register-btn,
+    .navbar-logout-btn {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .navbar-arrow {
+        width: 22px;
+        height: 22px;
+    }
+
+    .navbar-links {
+        gap: 18px;
+    }
+
+    .navbar-link {
+        font-size: 12px;
+    }
+
+    .logout-modal {
+        padding: 36px 22px 25px;
+    }
+
+    .logout-modal h2 {
+        font-size: 23px;
+    }
+
+    .logout-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+}
+
+
+.navbar-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #29445f;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 13px;
+    border-radius: 9px;
+    transition: 0.25s ease;
+}
+
+.navbar-profile-link i {
+    color: #287bc1;
+    font-size: 19px;
+}
+
+.navbar-profile-link:hover,
+.navbar-profile-link.active {
+    color: #287bc1;
+    background: #edf6ff;
+}
