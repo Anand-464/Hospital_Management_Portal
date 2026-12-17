@@ -1,0 +1,560 @@
+
+/* =====================================
+   MONTHLY APPOINTMENT REPORT
+===================================== */
+
+.monthly-report-page {
+    width: 100%;
+    padding: 5px 0 25px;
+    color: #263B4A;
+}
+
+/* =====================================
+   PAGE HEADER
+===================================== */
+
+.monthly-report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.monthly-report-header h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #102F46;
+    margin-bottom: 7px;
+}
+
+.monthly-report-header h2 i {
+    color: #087F8C;
+    margin-right: 8px;
+}
+
+.monthly-report-header p {
+    font-size: 13px;
+    color: #8395A3;
+    margin: 0;
+}
+
+.report-total {
+    background: #FFFFFF;
+    border: 1px solid #E5EBF0;
+    border-radius: 12px;
+    padding: 13px 22px;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.report-total span {
+    color: #8395A3;
+    font-size: 11px;
+}
+
+.report-total strong {
+    font-size: 23px;
+    color: #087F8C;
+}
+
+/* =====================================
+   FILTER CARD
+===================================== */
+
+.report-filter-card {
+    background: #FFFFFF;
+    border: 1px solid #E5EBF0;
+    border-radius: 13px;
+    padding: 23px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(16, 47, 70, 0.04);
+}
+
+.filter-heading {
+    margin-bottom: 20px;
+}
+
+.filter-heading h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #102F46;
+    margin: 0;
+}
+
+.filter-heading i {
+    color: #087F8C;
+    margin-right: 8px;
+}
+
+.report-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.report-filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.report-filter-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #526879;
+    margin-bottom: 8px;
+}
+
+.report-filter-group input {
+    width: 100%;
+    height: 43px;
+    padding: 9px 11px;
+    border: 1px solid #DCE5EA;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #263B4A;
+    font-size: 12px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.report-filter-group input:focus {
+    border-color: #087F8C;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.10);
+}
+
+.report-filter-group input::placeholder {
+    color: #A0ADB7;
+}
+
+/* =====================================
+   FILTER BUTTONS
+===================================== */
+
+.report-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.report-search-btn,
+.report-reset-btn {
+    min-height: 40px;
+    padding: 10px 19px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.report-search-btn {
+    background: #087F8C;
+    color: #FFFFFF;
+    border: 1px solid #087F8C;
+}
+
+.report-search-btn:hover {
+    background: #066773;
+    border-color: #066773;
+    color: #FFFFFF;
+}
+
+.report-reset-btn {
+    background: #F2F5F7;
+    color: #526879;
+    border: 1px solid #E5EBF0;
+}
+
+.report-reset-btn:hover {
+    background: #E5EBF0;
+    color: #102F46;
+}
+
+/* =====================================
+   ERROR MESSAGE
+===================================== */
+
+.report-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 17px;
+    margin-bottom: 20px;
+    border: 1px solid #F1CACA;
+    border-radius: 9px;
+    background: #FFF3F3;
+    color: #B93838;
+    font-size: 12px;
+}
+
+.report-error > i {
+    margin-top: 2px;
+}
+
+.report-error p {
+    margin: 0 0 4px;
+}
+
+.report-error p:last-child {
+    margin-bottom: 0;
+}
+
+/* =====================================
+   APPOINTMENT RESULTS
+===================================== */
+
+.appointment-results-card {
+    background: #FFFFFF;
+    border: 1px solid #E5EBF0;
+    border-radius: 13px;
+    padding: 23px;
+    box-shadow: 0 3px 12px rgba(16, 47, 70, 0.04);
+}
+
+.appointment-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #E5EBF0;
+    margin-bottom: 5px;
+}
+
+.appointment-results-heading h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #102F46;
+    margin-bottom: 5px;
+}
+
+.appointment-results-heading p {
+    font-size: 11px;
+    color: #8395A3;
+    margin: 0;
+}
+
+.result-count {
+    background: #E6F7F7;
+    color: #087F8C;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* =====================================
+   APPOINTMENT LIST
+===================================== */
+
+.appointment-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.appointment-list-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 19px 5px;
+    border-bottom: 1px solid #EDF1F4;
+    transition: background 0.2s ease;
+}
+
+.appointment-list-item:last-child {
+    border-bottom: none;
+}
+
+.appointment-list-item:hover {
+    background: #FAFCFD;
+}
+
+.appointment-list-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 11px;
+    background: #E6F7F7;
+    color: #087F8C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.appointment-list-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.appointment-main-details h6 {
+    color: #102F46;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.doctor-name {
+    color: #8395A3;
+    font-size: 11px;
+}
+
+.doctor-name i {
+    color: #087F8C;
+    margin-right: 5px;
+}
+
+.appointment-date-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 145px;
+}
+
+.appointment-date-details span {
+    color: #526879;
+    font-size: 11px;
+}
+
+.appointment-date-details i {
+    color: #087F8C;
+    width: 16px;
+    margin-right: 5px;
+}
+
+.appointment-status {
+    min-width: 105px;
+    text-align: right;
+}
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-upcoming {
+    background: #FFF4DF;
+    color: #B7791F;
+}
+
+.status-done {
+    background: #E5F6EC;
+    color: #23844C;
+}
+
+.status-cancelled {
+    background: #FCEAEA;
+    color: #B93838;
+}
+
+/* =====================================
+   EMPTY APPOINTMENT STATE
+===================================== */
+
+.no-appointments {
+    padding: 55px 15px;
+    text-align: center;
+}
+
+.no-appointments-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #F0F5F7;
+    color: #8395A3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    font-size: 25px;
+}
+
+.no-appointments h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #102F46;
+    margin-bottom: 8px;
+}
+
+.no-appointments p {
+    max-width: 400px;
+    margin: 0 auto;
+    color: #8395A3;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   BOTTOM ACTION BUTTONS
+===================================== */
+
+.monthly-report-bottom-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.report-back-btn,
+.report-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.report-back-btn {
+    background: #FFFFFF;
+    color: #526879;
+    border: 1px solid #DCE5EA;
+}
+
+.report-back-btn:hover {
+    background: #EAF0F3;
+    color: #102F46;
+}
+
+.report-download-btn {
+    background: #087F8C;
+    color: #FFFFFF;
+    border: 1px solid #087F8C;
+}
+
+.report-download-btn:hover {
+    background: #066773;
+    border-color: #066773;
+    color: #FFFFFF;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .report-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .monthly-report-header {
+        align-items: flex-start;
+    }
+
+    .monthly-report-header h2 {
+        font-size: 19px;
+    }
+
+    .report-total {
+        min-width: 110px;
+        padding: 11px;
+    }
+
+    .report-filter-card,
+    .appointment-results-card {
+        padding: 17px;
+    }
+
+    .appointment-list-item {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .appointment-list-details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .appointment-date-details {
+        min-width: auto;
+    }
+
+    .appointment-status {
+        min-width: auto;
+    }
+
+    .status-badge {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .monthly-report-header {
+        flex-direction: column;
+    }
+
+    .report-total {
+        width: 100%;
+    }
+
+    .report-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .report-search-btn,
+    .report-reset-btn {
+        flex: 1;
+    }
+
+    .appointment-list-item {
+        flex-wrap: wrap;
+    }
+
+    .appointment-status {
+        margin-left: 56px;
+        text-align: left;
+    }
+
+    .monthly-report-bottom-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .report-back-btn,
+    .report-download-btn {
+        width: 100%;
+    }
+}

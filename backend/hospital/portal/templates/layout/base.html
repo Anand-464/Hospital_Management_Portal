@@ -113,7 +113,7 @@
             </a>
 
             <a href="{% url 'reports_home' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'reports_home' %}active{% endif %}">
+               class="nav-link {% if request.resolver_match.url_name == 'reports_home' or request.resolver_match.url_name == 'popular_doctors' or request.resolver_match.url_name == 'popular_doctors_pdf' or request.resolver_match.url_name == 'monthly_appointments' or request.resolver_match.url_name == 'monthly_appointments_pdf' or request.resolver_match.url_name == 'appointment_status_summary' %} active {% endif %}">
 
                 <span class="nav-icon">
                     <i class="fa-solid fa-clipboard"></i>

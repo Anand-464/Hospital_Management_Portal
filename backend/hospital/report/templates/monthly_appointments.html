@@ -1,0 +1,274 @@
+
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block 'content' %}
+
+<link rel="stylesheet" href="{% static 'css/monthly_appointments.css' %}">
+
+<div class="monthly-report-page">
+
+    <!-- Page Heading -->
+    <div class="monthly-report-header">
+
+        <div>
+            <h2>
+                <i class="fa-solid fa-calendar-days"></i>
+                Monthly Appointment Report
+            </h2>
+
+            <p>View and download hospital appointment records</p>
+        </div>
+
+        <div class="report-total">
+            <span>Total Appointments</span>
+            <strong>{{ total_appointments }}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- Filters -->
+    <div class="report-filter-card">
+
+        <form method="GET" action="{% url 'monthly_appointments' %}">
+
+            <div class="filter-heading">
+                <h5>
+                    <i class="fa-solid fa-filter"></i>
+                    Filter Appointments
+                </h5>
+            </div>
+
+            <div class="report-filter-grid">
+
+                <!-- Month Filter -->
+                <div class="report-filter-group">
+                    <label for="month">
+                        Select Month
+                    </label>
+
+                    <input
+                        type="month"
+                        name="month"
+                        id="month"
+                        value="{{ selected_month }}"
+                    >
+                </div>
+
+                <!-- From Date -->
+                <div class="report-filter-group">
+                    <label for="date_from">
+                        From Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="date_from"
+                        id="date_from"
+                        value="{{ date_from }}"
+                    >
+                </div>
+
+                <!-- To Date -->
+                <div class="report-filter-group">
+                    <label for="date_to">
+                        To Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="date_to"
+                        id="date_to"
+                        value="{{ date_to }}"
+                    >
+                </div>
+
+                <!-- Search -->
+                <div class="report-filter-group search-group">
+                    <label for="search">
+                        Search Patient / Doctor
+                    </label>
+
+                    <input
+                        type="text"
+                        name="search"
+                        id="search"
+                        placeholder="Enter patient or doctor name"
+                        value="{{ search_query }}"
+                    >
+                </div>
+
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="report-filter-actions">
+
+                <button type="submit" class="report-search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+                <a href="{% url 'monthly_appointments' %}"
+                   class="report-reset-btn">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Validation Errors -->
+    {% if errors %}
+        <div class="report-error">
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            <div>
+                {% for error in errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+
+        </div>
+    {% endif %}
+
+
+    <!-- Appointment List -->
+    <div class="appointment-results-card">
+
+        <div class="appointment-results-heading">
+
+            <div>
+                <h5>Appointment Records</h5>
+                <p>Filtered appointment details</p>
+            </div>
+
+            <span class="result-count">
+                {{ total_appointments }} Records
+            </span>
+
+        </div>
+
+
+        {% if appointments %}
+
+            <div class="appointment-list">
+
+                {% for appointment in appointments %}
+
+                    <div class="appointment-list-item">
+
+                        <!-- Appointment Icon -->
+                        <div class="appointment-list-icon">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+
+                        <!-- Appointment Details -->
+                        <div class="appointment-list-details">
+
+                            <div class="appointment-main-details">
+
+                                <h6>{{ appointment.patient_name }}</h6>
+
+                                <span class="doctor-name">
+                                    <i class="fa-solid fa-user-doctor"></i>
+                                    {{ appointment.doctor.name }}
+                                </span>
+
+                            </div>
+
+                            <div class="appointment-date-details">
+
+                                <span>
+                                    <i class="fa-regular fa-calendar"></i>
+                                    {{ appointment.appointment_date|date:"d M Y" }}
+                                </span>
+
+                                <span>
+                                    <i class="fa-regular fa-clock"></i>
+                                    {{ appointment.visiting_time|time:"h:i A" }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Status -->
+                        <div class="appointment-status">
+
+                            <span class="status-badge
+                                {% if appointment.status == 'Upcoming' %}
+                                    status-upcoming
+                                {% elif appointment.status == 'Done' %}
+                                    status-done
+                                {% elif appointment.status == 'Cancelled' %}
+                                    status-cancelled
+                                {% endif %}
+                            ">
+                                {% if appointment.status == 'Upcoming' %}
+                                    <i class="fa-solid fa-clock"></i>
+                                {% elif appointment.status == 'Done' %}
+                                    <i class="fa-solid fa-circle-check"></i>
+                                {% elif appointment.status == 'Cancelled' %}
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                {% endif %}
+
+                                {{ appointment.status }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-appointments">
+
+                <div class="no-appointments-icon">
+                    <i class="fa-regular fa-calendar-xmark"></i>
+                </div>
+
+                <h5>No Appointments Found</h5>
+
+                <p>
+                    No appointment records match the selected filters.
+                    Try changing your month, date range, or search.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Bottom Actions -->
+    <div class="monthly-report-bottom-actions">
+
+        <a href="{% url 'reports_home' %}" class="report-back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Reports
+        </a>
+
+        <a href="{% url 'monthly_appointments_pdf' %}?{{ request.GET.urlencode }}"
+           class="report-download-btn">
+
+            <i class="fa-solid fa-file-pdf"></i>
+            Download PDF
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

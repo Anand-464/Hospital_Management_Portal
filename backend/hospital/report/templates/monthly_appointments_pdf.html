@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <title>Monthly Appointment Report</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 25px;
+        }
+
+        body {
+            font-family: Helvetica, sans-serif;
+            color: #263B4A;
+            font-size: 10px;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #087F8C;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #102F46;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #8395A3;
+            font-size: 10px;
+        }
+
+        .summary {
+            background-color: #E6F7F7;
+            padding: 10px;
+            margin-bottom: 18px;
+            font-size: 11px;
+        }
+
+        .appointment {
+            border: 1px solid #DCE5EA;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .patient {
+            color: #102F46;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .details {
+            color: #526879;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .upcoming {
+            color: #087F8C;
+        }
+
+        .done {
+            color: #23844C;
+        }
+
+        .cancelled {
+            color: #B93838;
+        }
+
+        .footer {
+            border-top: 1px solid #DCE5EA;
+            padding-top: 10px;
+            margin-top: 25px;
+            text-align: center;
+            color: #8395A3;
+            font-size: 9px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>MediCare Hospital</h1>
+        <p>Monthly Appointment Report</p>
+        <p>Hospital Management System</p>
+    </div>
+
+
+    <div class="summary">
+        <strong>Total Appointments:</strong>
+        {{ total_appointments }}
+        <br>
+
+        {% if selected_month %}
+            <strong>Selected Month:</strong>
+            {{ selected_month }}
+            <br>
+        {% endif %}
+
+        {% if date_from and date_to %}
+            <strong>Date Range:</strong>
+            {{ date_from }} to {{ date_to }}
+            <br>
+        {% endif %}
+
+        {% if search_query %}
+            <strong>Search:</strong>
+            {{ search_query }}
+        {% endif %}
+    </div>
+
+
+    {% for appointment in appointments %}
+
+        <div class="appointment">
+
+            <div class="patient">
+                {{ forloop.counter }}. {{ appointment.patient_name }}
+            </div>
+
+            <div class="details">
+                <strong>Doctor:</strong>
+                {{ appointment.doctor.name }}
+                <br>
+
+                <strong>Specialization:</strong>
+                {{ appointment.doctor.specialization }}
+                <br>
+
+                <strong>Appointment Date:</strong>
+                {{ appointment.appointment_date|date:"d M Y" }}
+                <br>
+
+                <strong>Visiting Time:</strong>
+                {{ appointment.visiting_time|time:"h:i A" }}
+            </div>
+
+            <div class="status
+                {% if appointment.status == 'Upcoming' %}
+                    upcoming
+                {% elif appointment.status == 'Done' %}
+                    done
+                {% elif appointment.status == 'Cancelled' %}
+                    cancelled
+                {% endif %}
+            ">
+                Status: {{ appointment.status }}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>No appointment records found.</p>
+
+    {% endfor %}
+
+
+    <div class="footer">
+        © 2026 MediCare Hospital Management System
+    </div>
+
+</body>
+</html>

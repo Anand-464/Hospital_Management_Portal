@@ -1,0 +1,293 @@
+
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block 'content' %}
+
+<link rel="stylesheet" href="{% static 'css/appointment_status_summary.css' %}">
+
+<div class="status-summary-page">
+
+    <!-- Page Header -->
+    <div class="status-summary-header">
+
+        <div>
+            <h2>
+                <i class="fa-solid fa-clipboard-list"></i>
+                Appointment Status Summary
+            </h2>
+
+            <p>View appointments according to their current status</p>
+        </div>
+
+        <div class="summary-total">
+            <span>Total Appointments</span>
+            <strong>{{ total_appointments }}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- Filters -->
+    <div class="status-filter-card">
+
+        <form method="GET" action="{% url 'appointment_status_summary' %}">
+
+            <input type="hidden" name="status" value="{{ selected_status }}">
+
+            <div class="status-filter-heading">
+                <h5>
+                    <i class="fa-solid fa-filter"></i>
+                    Filter Appointments
+                </h5>
+            </div>
+
+            <div class="status-filter-grid">
+
+                <!-- Month -->
+                <div class="status-filter-group">
+                    <label for="month">Select Month</label>
+
+                    <input
+                        type="month"
+                        name="month"
+                        id="month"
+                        value="{{ selected_month }}"
+                    >
+                </div>
+
+                <!-- From Date -->
+                <div class="status-filter-group">
+                    <label for="date_from">From Date</label>
+
+                    <input
+                        type="date"
+                        name="date_from"
+                        id="date_from"
+                        value="{{ date_from }}"
+                    >
+                </div>
+
+                <!-- To Date -->
+                <div class="status-filter-group">
+                    <label for="date_to">To Date</label>
+
+                    <input
+                        type="date"
+                        name="date_to"
+                        id="date_to"
+                        value="{{ date_to }}"
+                    >
+                </div>
+
+            </div>
+
+            <div class="status-filter-actions">
+
+                <button type="submit" class="status-search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Apply Filter
+                </button>
+
+                <a href="{% url 'appointment_status_summary' %}?status={{ selected_status }}"
+                   class="status-reset-btn">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Validation Errors -->
+    {% if errors %}
+        <div class="status-error">
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            <div>
+                {% for error in errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+
+        </div>
+    {% endif %}
+
+
+    <!-- Status Tabs -->
+    <div class="status-tabs">
+
+        <a
+            href="{% url 'appointment_status_summary' %}?status=Upcoming&month={{ selected_month }}&date_from={{ date_from }}&date_to={{ date_to }}"
+            class="status-tab upcoming-tab {% if selected_status == 'Upcoming' %}active{% endif %}"
+        >
+            <i class="fa-solid fa-clock"></i>
+            <span>Upcoming</span>
+            <strong>{{ upcoming_count }}</strong>
+        </a>
+
+        <a
+            href="{% url 'appointment_status_summary' %}?status=Done&month={{ selected_month }}&date_from={{ date_from }}&date_to={{ date_to }}"
+            class="status-tab done-tab {% if selected_status == 'Done' %}active{% endif %}"
+        >
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Done</span>
+            <strong>{{ done_count }}</strong>
+        </a>
+
+        <a
+            href="{% url 'appointment_status_summary' %}?status=Cancelled&month={{ selected_month }}&date_from={{ date_from }}&date_to={{ date_to }}"
+            class="status-tab cancelled-tab {% if selected_status == 'Cancelled' %}active{% endif %}"
+        >
+            <i class="fa-solid fa-circle-xmark"></i>
+            <span>Cancelled</span>
+            <strong>{{ cancelled_count }}</strong>
+        </a>
+
+    </div>
+
+
+    <!-- Appointment List -->
+    <div class="status-results-card">
+
+        <div class="status-results-heading">
+
+            <div>
+                <h5>
+                    {% if selected_status == 'Upcoming' %}
+                        Upcoming Appointments
+                    {% elif selected_status == 'Done' %}
+                        Completed Appointments
+                    {% else %}
+                        Cancelled Appointments
+                    {% endif %}
+                </h5>
+
+                <p>Appointment records matching the selected filters</p>
+            </div>
+
+            <span class="status-result-count">
+                {{ appointments|length }} Records
+            </span>
+
+        </div>
+
+
+        {% if appointments %}
+
+            <div class="status-appointment-list">
+
+                {% for appointment in appointments %}
+
+                    <div class="status-appointment-item">
+
+                        <div class="status-appointment-icon
+                            {% if appointment.status == 'Upcoming' %}
+                                upcoming-icon
+                            {% elif appointment.status == 'Done' %}
+                                done-icon
+                            {% else %}
+                                cancelled-icon
+                            {% endif %}
+                        ">
+                            {% if appointment.status == 'Upcoming' %}
+                                <i class="fa-solid fa-clock"></i>
+                            {% elif appointment.status == 'Done' %}
+                                <i class="fa-solid fa-circle-check"></i>
+                            {% else %}
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="status-appointment-details">
+
+                            <div class="status-patient-details">
+
+                                <h6>{{ appointment.patient_name }}</h6>
+
+                                <span>
+                                    <i class="fa-solid fa-user-doctor"></i>
+                                    {{ appointment.doctor.name }}
+                                </span>
+
+                            </div>
+
+                            <div class="status-date-details">
+
+                                <span>
+                                    <i class="fa-regular fa-calendar"></i>
+                                    {{ appointment.appointment_date|date:"d M Y" }}
+                                </span>
+
+                                <span>
+                                    <i class="fa-regular fa-clock"></i>
+                                    {{ appointment.visiting_time|time:"h:i A" }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="status-appointment-badge">
+
+                            <span class="
+                                {% if appointment.status == 'Upcoming' %}
+                                    badge-upcoming
+                                {% elif appointment.status == 'Done' %}
+                                    badge-done
+                                {% else %}
+                                    badge-cancelled
+                                {% endif %}
+                            ">
+                                {{ appointment.status }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="status-empty-state">
+
+                <div class="status-empty-icon">
+                    <i class="fa-regular fa-calendar-xmark"></i>
+                </div>
+
+                <h5>No {{ selected_status }} Appointments Found</h5>
+
+                <p>
+                    There are no appointments matching the selected
+                    status and date filters.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Bottom Actions -->
+    <div class="status-bottom-actions">
+
+        <a href="{% url 'reports_home' %}" class="status-back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Reports
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
